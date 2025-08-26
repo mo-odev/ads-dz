@@ -5,7 +5,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
-import Dashboard from "./pages/Dashboard";
+import AdminDashboard from './pages/AdminDashboard';
+
+
 import { CampaignBuilder } from "./components/CampaignBuilder";
 
 
@@ -24,6 +26,8 @@ const App = () => (
           <Route path="/duplicate/:id" element={<Index />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/campaing-build" element={<CampaignBuilder/>} />
+          <Route path="/admin/*" element={<AdminDashboard />} />
+          <Route path="/" element={<AdminDashboard />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
